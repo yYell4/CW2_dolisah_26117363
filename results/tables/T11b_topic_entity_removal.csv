@@ -1,0 +1,4 @@
+model,F1 with all words,F1 without entity words,change,p-value,F1 without 108 random words (mean of 5),change (random words)
+Naive Bayes (binary),0.8413,0.8347,-0.0066,0.157,0.8395,-0.0018
+SVM (sublinear),0.8504,0.8418,-0.0085,0.0385,0.8472,-0.0032
+Logistic Regression (sublinear),0.8501,0.8418,-0.0083,0.0774,0.8472,-0.0029

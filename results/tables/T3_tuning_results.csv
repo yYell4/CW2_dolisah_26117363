@@ -1,0 +1,15 @@
+model,view,best setting,CV F1 mean,CV F1 sd,train F1 mean,search time (s)
+Naive Bayes,counts,alpha=5,0.8351,0.0169,0.8637,3.3176
+Naive Bayes,binary,alpha=10,0.8401,0.0055,0.8724,7.4138
+Naive Bayes,tfidf,alpha=1,0.8376,0.0088,0.8758,5.7819
+Naive Bayes,sublinear,alpha=10,0.8405,0.0108,0.8716,5.73
+SVM,counts,C=0.003,0.8329,0.0196,0.9028,21.7277
+SVM,binary,C=0.003,0.8291,0.0144,0.8909,9.1603
+SVM,tfidf,C=0.1,0.8449,0.0106,0.9094,5.4744
+SVM,sublinear,C=0.1,0.8484,0.0109,0.9132,5.2833
+SVM,tfidf+lexicon,C=0.3,0.8454,0.0106,0.927,9.056
+Logistic Regression,counts,C=0.03,0.8355,0.0183,0.9016,18.0881
+Logistic Regression,binary,C=0.1,0.8283,0.0115,0.9187,13.4338
+Logistic Regression,tfidf,C=1,0.8431,0.0142,0.9095,5.0877
+Logistic Regression,sublinear,C=1,0.8502,0.0128,0.9128,4.353
+Logistic Regression,tfidf+lexicon,C=3,0.846,0.0114,0.9246,8.5477

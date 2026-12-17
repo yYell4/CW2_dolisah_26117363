@@ -1,0 +1,11 @@
+branch,category,words,training reviews mentioning it,examples
+Game aspects,Graphics,26,2269,"graphics, graphic, graphical, graphically, visual, visuals"
+Game aspects,Gameplay and controls,31,3049,"gameplay, controls, control, controller, controllers, camera"
+Game aspects,Story and characters,18,1994,"story, storyline, plot, characters, character, dialogue"
+Game aspects,Audio,9,1203,"music, sound, sounds, soundtrack, audio, voice"
+Game aspects,Difficulty and length,13,2127,"difficulty, difficult, challenge, challenging, easy, easier"
+Game aspects,Technical quality,16,578,"bugs, bug, buggy, glitches, crashes, crashed"
+Game aspects,Price and value,19,1927,"price, money, worth, value, bucks, dollars"
+Topic entities,Platforms and hardware,28,1814,"xbox, n64, playstation, ps, ps1, ps2"
+Topic entities,Companies,11,757,"nintendo, sega, sony, microsoft, capcom, konami"
+Topic entities,"Titles, franchises and characters",69,1776,"mario, luigi, bowser, zelda, hyrule, ocarina"

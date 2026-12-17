@@ -1,0 +1,15 @@
+model,view,setting,F1 mean (3x5 CV),F1 sd,difference vs tfidf,folds better than tfidf,p-value (corrected t-test),chosen
+Naive Bayes,counts,alpha=5,0.8346,0.0063,-0.0024,4/15,0.5014,
+Naive Bayes,binary,alpha=10,0.8413,0.011,0.0042,10/15,0.4225,yes
+Naive Bayes,tfidf,alpha=1,0.8371,0.0072,0.0,-,,
+Naive Bayes,sublinear,alpha=10,0.8407,0.0082,0.0036,9/15,0.3372,
+SVM,counts,C=0.003,0.8315,0.0093,-0.0136,1/15,0.0109,
+SVM,binary,C=0.003,0.8296,0.01,-0.0155,2/15,0.0709,
+SVM,tfidf,C=0.1,0.8451,0.0102,0.0,-,,
+SVM,sublinear,C=0.1,0.8504,0.0084,0.0053,14/15,0.0501,yes
+SVM,tfidf+lexicon,C=0.3,0.8469,0.0104,0.0018,8/15,0.6476,
+Logistic Regression,counts,C=0.03,0.8343,0.0096,-0.0113,2/15,0.0599,
+Logistic Regression,binary,C=0.1,0.8296,0.0075,-0.016,1/15,0.0181,
+Logistic Regression,tfidf,C=1,0.8456,0.011,0.0,-,,
+Logistic Regression,sublinear,C=1,0.8501,0.0081,0.0045,13/15,0.156,yes
+Logistic Regression,tfidf+lexicon,C=3,0.8463,0.0096,0.0008,9/15,0.856,

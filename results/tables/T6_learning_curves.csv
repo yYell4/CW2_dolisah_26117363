@@ -1,0 +1,19 @@
+model,training reviews,CV F1 mean,CV F1 sd
+Naive Bayes,399,0.7671,0.0332
+Naive Bayes,799,0.8011,0.0072
+Naive Bayes,1599,0.8303,0.0064
+Naive Bayes,2399,0.8337,0.0057
+Naive Bayes,3199,0.8391,0.0074
+Naive Bayes,3999,0.8401,0.0055
+SVM,399,0.7752,0.0212
+SVM,799,0.8159,0.0147
+SVM,1599,0.8361,0.0125
+SVM,2399,0.8404,0.0127
+SVM,3199,0.8471,0.0136
+SVM,3999,0.8484,0.0109
+Logistic Regression,399,0.7778,0.0185
+Logistic Regression,799,0.8151,0.0141
+Logistic Regression,1599,0.8361,0.0106
+Logistic Regression,2399,0.8408,0.0115
+Logistic Regression,3199,0.8457,0.0126
+Logistic Regression,3999,0.8502,0.0128

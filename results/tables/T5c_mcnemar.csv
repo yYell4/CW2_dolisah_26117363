@@ -1,0 +1,6 @@
+model A,model B,only A right,only B right,both right,both wrong,p-value,significant (p < 0.05)
+Stacking (different views),SVM,77,71,4173,678,0.6812,no
+Stacking (different views),Logistic Regression,81,73,4169,676,0.5728,no
+Stacking (different views),Naive Bayes,182,99,4068,650,0.0,yes
+SVM,Logistic Regression,12,10,4232,745,0.8318,no
+SVM,Naive Bayes,240,163,4004,592,0.0001,yes

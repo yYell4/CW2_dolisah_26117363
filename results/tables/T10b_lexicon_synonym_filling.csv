@@ -1,0 +1,6 @@
+how missing words are filled,F1 mean (3x5 CV),difference vs no filling,folds better,p-value
+no filling,0.7408,0.0,0,
+synonyms (all senses),0.751,0.0102,13,0.0457
+synonyms (adjective/adverb senses),0.7276,-0.0132,2,0.1025
+training data (Section 2),0.7786,0.0379,15,0.0
+"training data, then synonyms",0.7754,0.0346,15,0.0

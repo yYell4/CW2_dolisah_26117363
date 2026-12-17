@@ -1,0 +1,5 @@
+ensemble,CV F1 mean,CV F1 sd
+Soft voting (same view),0.8487,0.0107
+Stacking (same view),0.8488,0.0113
+Soft voting (different views),0.8533,0.0092
+Stacking (different views),0.8545,0.0081

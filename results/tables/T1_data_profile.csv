@@ -1,0 +1,11 @@
+,training,test
+reviews,4999.0,4999.0
+words (features),2000.0,2000.0
+positive (1),2524.0,2474.0
+negative (0),2475.0,2525.0
+positive share (%),50.5,49.5
+zeros in table (%),97.6,97.6
+median words per review,45.0,44.0
+mean distinct words per review,48.9,47.8
+empty reviews,3.0,7.0
+duplicate rows,5.0,7.0

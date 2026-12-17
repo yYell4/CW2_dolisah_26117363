@@ -1,0 +1,4 @@
+measure,"median, all three wrong","median, all three right",p-value (medians),"strongly mixed, all three wrong (%)","strongly mixed, all three right (%)",p-value (strongly mixed)
+"balance, provided lexicon",0.4393,0.415,0.0717,13.2653,13.9104,0.7015
+"balance, improved lexicon",0.5361,0.437,0.0,18.0272,16.4373,0.3427
+review length (words),43.0,46.0,0.1576,,,

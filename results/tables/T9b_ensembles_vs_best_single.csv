@@ -1,0 +1,4 @@
+option,F1 mean (3x5 CV),F1 sd,difference vs best single model,folds better,p-value (corrected t-test)
+SVM (sublinear),0.8504,0.0084,,-,
+Soft voting (different views),0.8519,0.0086,0.0016,7/15,0.6326
+Stacking (different views),0.8517,0.009,0.0013,7/15,0.614
