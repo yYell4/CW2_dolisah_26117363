@@ -157,7 +157,7 @@ LEXICON_HELP = {
                           "using evidence from the training reviews.",
 }
 ENSEMBLE_HELP = {
-    "Stacking": "A Logistic Regression learns how much to trust each member (my final model).",
+    "Stacking": "A Logistic Regression learns how much to trust each member.",
     "Soft voting": "The members' probabilities are simply averaged; every member counts the same.",
 }
 MODEL_HELP = {
@@ -165,7 +165,7 @@ MODEL_HELP = {
     "SVM": "My practical choice: almost the best score and quick to train.",
     "Logistic Regression": "As accurate as the SVM, and gives a real probability.",
     "Lexicon": "No learning from scratch: adds up word scores from the improved lexicon.",
-    "Stacking": "Combines Naive Bayes, SVM and Logistic Regression: the highest score.",
+    "Stacking": "Combines Naive Bayes, SVM and Logistic Regression: the highest score, but not significantly better than the SVM.",
 }
 
 
@@ -365,6 +365,46 @@ def dashboard():
             st.altair_chart(chart_style((base + rule).properties(height=210)), width="stretch")
             st.caption(f"★ The dashed line is the value chosen by cross-validation ({param} = {value}). "
                        "Too small a value underfits and too large a value overfits.")
+        elif algo == "Lexicon":
+            t2 = read_table("T2_lexicon_steps.csv")
+            if t2 is not None:
+                st.markdown("### Making the lexicon better, step by step")
+                t2["step"] = t2.version.str.replace("+ ", "", regex=False).str.replace(" (improved)", "", regex=False)
+                t2["last"] = t2.index == t2.index[-1]
+                t2["start"] = 0.5
+                ch = alt.Chart(t2).mark_bar(cornerRadius=5).encode(
+                    y=alt.Y("step:N", sort=None, title=None, axis=alt.Axis(labelOverlap=False)),
+                    x=alt.X("start:Q", title="weighted F1 (CV)", scale=alt.Scale(domain=[0.5, 0.8])),
+                    x2="f1_weighted mean:Q",
+                    color=alt.condition(alt.datum.last, alt.value(DEEP), alt.value(ACCENT)),
+                    tooltip=["step", alt.Tooltip("f1_weighted mean:Q", format=".3f")])
+                text = ch.mark_text(align="left", dx=4, color=DEEP).encode(
+                    x="f1_weighted mean:Q", text=alt.Text("f1_weighted mean:Q", format=".3f"))
+                st.altair_chart(chart_style((ch + text).properties(height=230)), width="stretch")
+                st.caption("Each step was added on top of the previous one. Adding the missing words "
+                           "(such as best and love) gave the largest gain.")
+        elif algo == "Stacking":
+            gain = read_table("T9b_ensembles_vs_best_single.csv")
+            if gain is not None:
+                st.markdown("### Stacking and soft voting compared with the SVM")
+                g = gain.rename(columns={"F1 mean (3x5 CV)": "F1", "p-value (corrected t-test)": "p"}).copy()
+                g["option"] = g.option.str.replace(" (different views)", "", regex=False) \
+                                      .str.replace(" (sublinear)", "", regex=False)
+                g["label"] = [f"{f:.4f}" if pd.isna(pv) else f"{f:.4f} (p = {pv:.2f})" for f, pv in zip(g.F1, g.p)]
+                g["start"] = 0.84
+                g["svm"] = g.option == "SVM"
+                ch = alt.Chart(g).mark_bar(cornerRadius=5).encode(
+                    y=alt.Y("option:N", sort=None, title=None, axis=alt.Axis(labelOverlap=False)),
+                    x=alt.X("start:Q", title="weighted F1 (repeated CV)", scale=alt.Scale(domain=[0.84, 0.856])),
+                    x2="F1:Q",
+                    color=alt.condition(alt.datum.svm, alt.value(DEEP), alt.value(ACCENT)),
+                    tooltip=["option", alt.Tooltip("F1:Q", format=".4f"), "folds better",
+                             alt.Tooltip("p:Q", format=".3f")])
+                text = ch.mark_text(align="left", dx=4, color=DEEP).encode(x="F1:Q", text="label:N")
+                st.altair_chart(chart_style((ch + text).properties(height=170)), width="stretch")
+                st.caption("Both ensembles beat the SVM in only 7 of 15 folds and the gain is not "
+                           "significant, so the faster SVM was chosen as the best algorithm. "
+                           "Why the members disagree is shown under Going further.")
     with right.container(border=True):
         _, scores, per_class, cm = get_trained(name, view, value)
         st.markdown("### Results on the test set")
