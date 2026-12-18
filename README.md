@@ -7,7 +7,7 @@ An intelligent recommendation system that classifies Amazon video game reviews a
 Linear SVM, Logistic Regression and two ensembles (soft voting and stacking), and identifies the best
 algorithm for the task.
 
-* **Live app:** [ADD STREAMLIT LINK]
+* **Live app:** https://cwintelligentsystems-je4znlprqbxtdehz4bteem.streamlit.app/
 * **Source code:** https://github.com/yYell4/CW_Intelligent_Systems
 
 **Main result:** the linear SVM with sublinear TF-IDF (C = 0.1) was chosen as the best algorithm (test
