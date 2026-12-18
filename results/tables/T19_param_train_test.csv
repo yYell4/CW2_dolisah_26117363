@@ -1,0 +1,27 @@
+model,view,value,train F1,test F1,gap
+Naive Bayes,binary,0.01,0.874,0.8291,0.0449
+Naive Bayes,binary,0.03,0.874,0.8289,0.0451
+Naive Bayes,binary,0.1,0.874,0.8295,0.0445
+Naive Bayes,binary,0.3,0.8738,0.8315,0.0423
+Naive Bayes,binary,0.5,0.8738,0.8317,0.0421
+Naive Bayes,binary,1.0,0.8726,0.8323,0.0403
+Naive Bayes,binary,2.0,0.8722,0.8323,0.0399
+Naive Bayes,binary,5.0,0.8706,0.8333,0.0373
+Naive Bayes,binary,10.0,0.867,0.8335,0.0335
+Naive Bayes,binary,20.0,0.8654,0.8379,0.0275
+SVM,sublinear,0.001,0.8394,0.8038,0.0356
+SVM,sublinear,0.003,0.8557,0.8254,0.0304
+SVM,sublinear,0.01,0.8652,0.8375,0.0277
+SVM,sublinear,0.03,0.8864,0.8429,0.0435
+SVM,sublinear,0.1,0.9072,0.849,0.0582
+SVM,sublinear,0.3,0.9322,0.8486,0.0836
+SVM,sublinear,1.0,0.9538,0.8362,0.1176
+SVM,sublinear,3.0,0.9724,0.8126,0.1598
+Logistic Regression,sublinear,0.01,0.8415,0.809,0.0325
+Logistic Regression,sublinear,0.03,0.8559,0.827,0.029
+Logistic Regression,sublinear,0.1,0.8674,0.8385,0.0288
+Logistic Regression,sublinear,0.3,0.887,0.8425,0.0445
+Logistic Regression,sublinear,1.0,0.907,0.8485,0.0584
+Logistic Regression,sublinear,3.0,0.9316,0.8474,0.0842
+Logistic Regression,sublinear,10.0,0.9544,0.8408,0.1136
+Logistic Regression,sublinear,30.0,0.972,0.823,0.149
